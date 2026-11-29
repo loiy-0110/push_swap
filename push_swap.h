@@ -3,16 +3,17 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/16 13:23:48 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/11/16 17:23:35 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/11/16 13:23:48 by labusheh         #+#    #+#              */
+/*   Updated: 2026/11/29 13:10:39 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <stddef.h>
+# include <unistd.h
 
 typedef struct s_node
 {
