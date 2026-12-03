@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   main.c                                            :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/27 06:11:22 by labusheh         #+#    #+#              */
-/*   Updated: 2026/11/29 13:13:54 by labusheh        ###   ########.fr        */
+/*   Created: 2026/11/27 06:11:22 by dnasrall         #+#    #+#              */
+/*   Updated: 2026/12/03 02:19:41 by dnasrall        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,43 +14,14 @@
 
 static void	free_all(t_stack *a, char **parts)
 {
-	t_node	*tmp;
-	int		i;
-
-	i = 0;
-	while (parts && parts[i])
-	{
-		free(parts[i]);
-		i++;
-	}
-	free(parts);
-	while (a && a->top)
-	{
-		tmp = a->top->next;
-		free(a->top);
-		a->top = tmp;
-	}
-	if (a)
-		a->bottom = NULL;
+	free_parts(parts);
+	free_stack(a);
 }
 
-static void	add_back(t_stack *stack, int value)
+static void	cleanup_and_exit(t_stack *stack, char **parts)
 {
-	t_node	*node;
-
-	node = malloc(sizeof(t_node));
-	if (!node)
-		return ;
-	node->value = value;
-	node->index = 0;
-	node->next = NULL;
-	node->prev = stack->bottom;
-	if (stack->bottom)
-		stack->bottom->next = node;
-	else
-		stack->top = node;
-	stack->bottom = node;
-	stack->size++;
+	free_all(stack, parts);
+	print_error_and_exit();
 }
 
 static void	handle(t_data *data, char *argv)
@@ -62,40 +33,33 @@ static void	handle(t_data *data, char *argv)
 
 	parts = ft_split(argv, ' ');
 	if (!parts)
-		print_error_and_exit();
+		cleanup_and_exit(&data->a, parts);
 	i = 0;
 	error = 0;
 	while (parts[i])
 	{
 		val = ft_atol_check(parts[i], &error);
 		if (error)
-		{
-			free_all(data->a, parts);
-			print_error_and_exit();
-		}
-		add_back(data->a, (int) val);
+			cleanup_and_exit(&data->a, parts);
+		if (add_back(&data->a, (int) val) == 0)
+			cleanup_and_exit(&data->a, parts);
 		i++;
 	}
-	free_all(NULL, parts);
+	free_parts(parts);
 }
 
 int	main(int argc, char **argv)
 {
 	t_data	data;
-	t_stack	a;
-	t_stack	b;
 	int		i;
 
 	if (argc < 2)
 		return (0);
-	ft_bzero(&data, sizeof(t_data));
-	ft_bzero(&a, sizeof(t_stack));
-	ft_bzero(&b, sizeof(t_stack));
-	data.a = &a;
-	data.b = &b;
+	init_data(&data);
 	i = 1;
 	while (i < argc)
 		handle(&data, argv[i++]);
-	free_all(&a, NULL);
+	free_stack(&data.a);
+	free_stack(&data.b);
 	return (0);
 }

@@ -3,17 +3,16 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/16 13:23:48 by labusheh         #+#    #+#              */
-/*   Updated: 2026/11/29 13:10:39 by labusheh        ###   ########.fr        */
+/*   Created: 2026/11/16 13:23:48 by dnasrall         #+#    #+#              */
+/*   Updated: 2026/12/03 01:53:17 by dnasrall        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <stddef.h>
-# include <unistd.h
 
 typedef struct s_node
 {
@@ -44,8 +43,8 @@ typedef struct s_bench
 }	t_bench;
 typedef struct s_data
 {
-	t_stack	*a;
-	t_stack	*b;
+	t_stack	a;
+	t_stack	b;
 	t_bench	counter;
 }	t_data;
 void	sa(t_data *data);
@@ -60,5 +59,10 @@ void	rra(t_data *data);
 void	rrb(t_data *data);
 void	rrr(t_data *data);
 
-int	swap_stack(t_stack *stack);
+int		swap_stack(t_stack *stack);
+void	init_stack(t_stack *stack);
+int		add_back(t_stack *stack, int value);
+void	init_data(t_data *data);
+void	free_parts(char **parts);
+void	free_stack(t_stack *stack);
 #endif

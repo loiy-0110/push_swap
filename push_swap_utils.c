@@ -6,7 +6,7 @@
 /*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/16 17:02:43 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/11/16 17:23:36 by dnasrall        ###   ########.fr        */
+/*   Updated: 2026/12/02 23:27:58 by dnasrall        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,27 +34,48 @@ int	swap_stack(t_stack *stack)
 	stack->top = ptr2;
 	return (1);
 }
-int take_put(t_stack *stack_d,t_stack *stack_s)
-{
-	t_node *s;
-	t_node *d;
 
-	s=stack_s->top;
+int	take_put(t_stack *stack_d, t_stack *stack_s)
+{
+	t_node	*s;
+	t_node	*d;
+
+	s = stack_s->top;
 	d = stack_d->top;
-	if(s == NULL)
-	return (0);
-	stack_s->top=s->next;
-	if(s->next != NULL)
-			stack_s->top->prev=NULL;
+	if (s == NULL)
+		return (0);
+	stack_s->top = s->next;
+	if (s->next != NULL)
+		stack_s->top->prev = NULL;
 	else
-			stack_s->bottom=NULL;
+		stack_s->bottom = NULL;
 	stack_d->top = s;
-	if(d== NULL)
-		stack_d->bottom=s;
+	if (d == NULL)
+		stack_d->bottom = s;
 	else
-		d->prev=stack_d->top;
-	s->next=d;
+		d->prev = stack_d->top;
+	s->next = d;
 	stack_d->size++;
 	stack_s->size--;
+	return (1);
+}
+
+int	add_back(t_stack *stack, int value)
+{
+	t_node	*node;
+
+	node = malloc(sizeof(t_node));
+	if (!node)
+		return (0);
+	node->value = value;
+	node->index = 0;
+	node->next = NULL;
+	node->prev = stack->bottom;
+	if (stack->bottom)
+		stack->bottom->next = node;
+	else
+		stack->top = node;
+	stack->bottom = node;
+	stack->size++;
 	return (1);
 }

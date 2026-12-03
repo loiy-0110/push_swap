@@ -6,7 +6,7 @@
 /*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/16 16:40:30 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/11/16 17:23:08 by dnasrall        ###   ########.fr        */
+/*   Updated: 2026/12/02 21:54:02 by dnasrall        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 void	ss(t_data *data)
 {
-	int	swap_A;
-	int	swap_B;
+	int	swap_a;
+	int	swap_b;
 
-	swap_A = swap_stack(data->a);
-	swap_B = swap_stack(data->b);
-	if (swap_A == 1 || swap_B == 1)
+	swap_a = swap_stack(&data->a);
+	swap_b = swap_stack(&data->b);
+	if (swap_a == 1 || swap_b == 1)
 		data->counter.ss++;
 }
