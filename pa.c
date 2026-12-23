@@ -15,5 +15,8 @@
 void	pa(t_data *data)
 {
 	if (take_put(&data->a, &data->b) == 1)
+	{	
 		data->counter.pa++;
+		write(1,"pa\n",3);
+	}
 }

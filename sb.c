@@ -15,5 +15,8 @@
 void	sb(t_data *data)
 {
 	if (swap_stack(&data->b) == 1)
-		data->counter.sb++;
+		{
+			data->counter.sb++;
+			write (1,"sb\n",3);
+		}
 }

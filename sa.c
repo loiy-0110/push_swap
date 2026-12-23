@@ -15,5 +15,8 @@
 void	sa(t_data *data)
 {
 	if (swap_stack(&data->a) == 1)
+	{
 		data->counter.sa++;
+		write(1,"sa\n",3);
+	}
 }

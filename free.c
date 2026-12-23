@@ -12,27 +12,6 @@
 
 #include "push_swap.h"
 
-void	free_all(t_stack *a, char **parts)
-{
-	t_node	*tmp;
-	int		i;
-
-	i = 0;
-	while (parts && parts[i])
-	{
-		free(parts[i]);
-		i++;
-	}
-	free(parts);
-	while (a && a->top)
-	{
-		tmp = a->top->next;
-		free(a->top);
-		a->top = tmp;
-	}
-	if (a)
-		a->bottom = NULL;
-}
 
 void	free_stack(t_stack *stack)
 {

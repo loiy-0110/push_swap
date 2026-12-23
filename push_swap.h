@@ -13,6 +13,9 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <stddef.h>
+#include <stdlib.h>
+#include<unistd.h>
+#include "libft/libft.h"
 
 typedef struct s_node
 {
@@ -65,4 +68,7 @@ int		add_back(t_stack *stack, int value);
 void	init_data(t_data *data);
 void	free_parts(char **parts);
 void	free_stack(t_stack *stack);
+int	take_put(t_stack *stack_d, t_stack *stack_s);
+void	print_error_and_exit(void);
+long	ft_atol_check(char *str, int *error);
 #endif

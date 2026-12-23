@@ -20,5 +20,8 @@ void	ss(t_data *data)
 	swap_a = swap_stack(&data->a);
 	swap_b = swap_stack(&data->b);
 	if (swap_a == 1 || swap_b == 1)
+	{
 		data->counter.ss++;
+		write(1,"ss\n",3);
+	}
 }

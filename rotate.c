@@ -31,13 +31,19 @@ static int	rotate_stack(t_stack *stack)
 void	ra(t_data *data)
 {
 	if (rotate_stack(&data->a) == 1)
+	{
 		data->counter.ra++;
+		write(1,"ra\n",3);
+	}
 }
 
 void	rb(t_data *data)
 {
 	if (rotate_stack(&data->b) == 1)
-		data->counter.rb++;
+	{	
+	data->counter.rb++;
+	write(1,"rb/n",3);
+	}
 }
 
 void	rr(t_data *data)
@@ -48,5 +54,8 @@ void	rr(t_data *data)
 	rotate_a = rotate_stack(&data->a);
 	rotate_b = rotate_stack(&data->b);
 	if (rotate_a == 1 || rotate_b == 1)
-		data->counter.rr++;
+		{
+			data->counter.rr++;
+			write(1,"rr\n",3);
+		}
 }

@@ -15,5 +15,8 @@
 void	pb(t_data *data)
 {
 	if (take_put(&data->b, &data->a) == 1)
+	{
 		data->counter.pb++;
+		write(1,"pb\n",3);
+	}
 }
