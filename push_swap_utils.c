@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap_utils.c                                 :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/16 17:02:43 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/02 23:27:58 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/11/16 17:02:43 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:45:13 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 

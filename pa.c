@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   pa.c                                              :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 21:54:26 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/02 21:54:38 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/12/02 21:54:26 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:44:25 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 void	pa(t_data *data)
 {
 	if (take_put(&data->a, &data->b) == 1)
-	{	
+	{
 		data->counter.pa++;
-		write(1,"pa\n",3);
+		write(1, "pa\n", 3);
 	}
 }

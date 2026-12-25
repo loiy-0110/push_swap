@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   main.c                                            :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/27 06:11:22 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/03 02:19:41 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/11/27 06:11:22 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:45:51 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 

@@ -3,19 +3,27 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/16 13:23:48 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/03 01:53:17 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/11/16 13:23:48 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 22:27:22 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <stddef.h>
-#include <stdlib.h>
-#include<unistd.h>
-#include "libft/libft.h"
+# include <stdlib.h>
+# include <unistd.h>
+# include "libft/libft.h"
+
+typedef enum e_algo
+{
+	ALGO_ADAPTIVE,
+	ALGO_SIMPLE,
+	ALGO_MEDIUM,
+	ALGO_COMPLEX
+}	t_algo;
 
 typedef struct s_node
 {
@@ -49,6 +57,9 @@ typedef struct s_data
 	t_stack	a;
 	t_stack	b;
 	t_bench	counter;
+	t_algo	algo;
+	int		bench;
+	double	disorder;
 }	t_data;
 void	sa(t_data *data);
 void	sb(t_data *data);
@@ -63,12 +74,24 @@ void	rrb(t_data *data);
 void	rrr(t_data *data);
 
 int		swap_stack(t_stack *stack);
-void	init_stack(t_stack *stack);
+int		take_put(t_stack *stack_d, t_stack *stack_s);
 int		add_back(t_stack *stack, int value);
+void	init_stack(t_stack *stack);
 void	init_data(t_data *data);
 void	free_parts(char **parts);
 void	free_stack(t_stack *stack);
-int	take_put(t_stack *stack_d, t_stack *stack_s);
-void	print_error_and_exit(void);
+
+int		is_valid(char *str);
 long	ft_atol_check(char *str, int *error);
+int		if_dublicate(int *arr, int size);
+void	print_error_and_exit(void);
+void	parse_args(int argc, char **argv, t_data *data);
+
+void	assign_indices(t_stack *stack);
+double	compute_disorder(t_stack *stack);
+int		is_sorted(t_stack *stack);
+void	sort_small(t_data *data);
+void	sort_simple(t_data *data);
+void	sort_medium(t_data *data);
+void	print_bench(t_data *data);
 #endif

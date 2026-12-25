@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   parce.c                                           :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/14 23:22:53 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/03 02:21:24 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/11/14 23:22:53 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:44:47 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 

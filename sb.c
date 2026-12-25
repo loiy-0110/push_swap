@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   sb.c                                              :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/16 16:35:32 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/02 21:54:00 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/11/16 16:35:32 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:45:44 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 void	sb(t_data *data)
 {
 	if (swap_stack(&data->b) == 1)
-		{
-			data->counter.sb++;
-			write (1,"sb\n",3);
-		}
+	{
+		data->counter.sb++;
+		write(1, "sb\n", 3);
+	}
 }

@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   pb.c                                              :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 21:54:08 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/02 21:54:22 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/12/02 21:54:08 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:45:10 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,6 @@ void	pb(t_data *data)
 	if (take_put(&data->b, &data->a) == 1)
 	{
 		data->counter.pb++;
-		write(1,"pb\n",3);
+		write(1, "pb\n", 3);
 	}
 }

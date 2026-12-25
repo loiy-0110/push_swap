@@ -3,15 +3,14 @@
 /*                                                       :::      ::::::::    */
 /*   free.c                                            :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 23:51:03 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/03 01:49:10 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/12/02 23:51:03 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/25 21:43:45 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 void	free_stack(t_stack *stack)
 {
