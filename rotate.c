@@ -42,7 +42,7 @@ void	rb(t_data *data)
 	if (rotate_stack(&data->b) == 1)
 	{	
 	data->counter.rb++;
-	write(1,"rb/n",3);
+	write(1,"rb\n",3);
 	}
 }
 
