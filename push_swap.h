@@ -6,7 +6,7 @@
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/16 13:23:48 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/25 22:27:22 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/26 02:27:13 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,13 +85,9 @@ int		is_valid(char *str);
 long	ft_atol_check(char *str, int *error);
 int		if_dublicate(int *arr, int size);
 void	print_error_and_exit(void);
-void	parse_args(int argc, char **argv, t_data *data);
 
 void	assign_indices(t_stack *stack);
 double	compute_disorder(t_stack *stack);
 int		is_sorted(t_stack *stack);
 void	sort_small(t_data *data);
-void	sort_simple(t_data *data);
-void	sort_medium(t_data *data);
-void	print_bench(t_data *data);
 #endif

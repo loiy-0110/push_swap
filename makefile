@@ -4,14 +4,16 @@ NAME = push_swap
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRCS		= main.c
+SRCS		= main.c init.c free.c parce.c push_swap_utils.c \
+			  disorder.c index.c sort_small.c \
+			  pa.c pb.c sa.c sb.c ss.c rotate.c reverse_rotate.c
 
 OBJS		= $(SRCS:.c=.o)
 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
 INCLUDES	= -I. -I$(LIBFT_DIR)
-RM = rm -f
+RM			= rm -f
 
 all: $(NAME)
 
@@ -21,7 +23,7 @@ $(LIBFT):
 $(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-%.o:%.c push_swap.h
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
@@ -32,6 +34,6 @@ fclean: clean
 	@make -C $(LIBFT_DIR) fclean
 	$(RM) $(NAME)
 
-re: fclean all 
+re: fclean all
 
 .PHONY: all clean fclean re

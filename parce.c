@@ -5,13 +5,8 @@
 /*                                                   +:+ +:+         +:+      */
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-<<<<<<< HEAD
-/*   Created: 2026/11/14 23:22:53 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/25 21:44:47 by labusheh        ###   ########.fr        */
-=======
-/*   Created: 2026/11/14 23:22:53 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/25 19:54:58 by dnasrall        ###   ########.fr        */
->>>>>>> 4afd081 (add complexAg)
+/*   Created: 2026/12/26 05:39:59 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/26 05:40:11 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,18 +46,14 @@ long	ft_atol_check(char *str, int *error)
 	}
 	if (str[i] == '-' || str[i] == '+')
 	{
-		if (str[i] == '-')
+		if (str[i++] == '-')
 			sign = -1;
-		i++;
 	}
 	while (str[i])
 	{
 		res = res * 10 + (str[i] - '0');
 		if ((res * sign) > 2147483647 || (res * sign) < -2147483648)
-		{
-			*error = 1;
-			return (0);
-		}
+			return (*error = 1, 0);
 		i++;
 	}
 	return (res * sign);

@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   complexAlgorithm.c                                :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: dnasrall <dnasrall@student.42amman.com>   #+#  +:+       +#+         */
+/*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/25 22:48:55 by dnasrall         #+#    #+#              */
-/*   Updated: 2026/12/26 04:22:13 by dnasrall        ###   ########.fr        */
+/*   Created: 2026/12/25 22:48:55 by labusheh         #+#    #+#              */
+/*   Updated: 2026/12/26 05:40:40 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 

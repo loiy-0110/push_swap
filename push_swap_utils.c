@@ -6,7 +6,7 @@
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/16 17:02:43 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/25 21:45:13 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/25 22:57:03 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ int	take_put(t_stack *stack_d, t_stack *stack_s)
 	else
 		stack_s->bottom = NULL;
 	stack_d->top = s;
+	s->prev = NULL;
 	if (d == NULL)
 		stack_d->bottom = s;
 	else
