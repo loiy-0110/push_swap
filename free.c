@@ -6,7 +6,7 @@
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 23:51:03 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/26 05:40:35 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/26 08:16:55 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,10 @@ void	free_parts(char **parts)
 		i++;
 	}
 	free(parts);
+}
+
+void	free_all(t_stack *a, char **parts)
+{
+	free_parts(parts);
+	free_stack(a);
 }

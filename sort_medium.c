@@ -6,7 +6,7 @@
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/26 02:53:35 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/26 06:56:39 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/26 08:17:00 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ static size_t	find_max_pos(t_stack *stack)
 	size_t	max_pos;
 	size_t	max_idx;
 
+	if (!stack || !stack->top)
+		return (0);
 	curr = stack->top;
 	max_idx = curr->index;
 	max_pos = 0;
@@ -86,7 +88,7 @@ void	sort_medium(t_data *data)
 		if (data->a.top->index <= pushed + span)
 		{
 			pb(data);
-			if (data->b.top->index < pushed)
+			if (data->b.top && data->b.top->index < pushed)
 				rb(data);
 			pushed++;
 		}

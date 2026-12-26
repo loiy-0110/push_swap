@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   sort_small.c                                      :+:      :+:    :+:    */
+/*   sort_simple.c                                     :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/26 01:27:14 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/26 03:53:04 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/26 08:16:58 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,12 @@ static void	move_to_top(t_data *data, size_t pos)
 		rra(data);
 }
 
-void	sort_small(t_data *data)
+void	sort_simple(t_data *data)
 {
 	if (!data || is_sorted(&data->a))
 		return ;
 	assign_indices(&data->a);
-	while (data->a.size > 1)
+	while (data->a.size > 2)
 	{
 		move_to_top(data, min_pos(&data->a));
 		pb(data);

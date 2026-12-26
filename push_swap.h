@@ -6,7 +6,7 @@
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/16 13:23:48 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/26 02:27:13 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/26 08:17:01 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,5 +89,10 @@ void	print_error_and_exit(void);
 void	assign_indices(t_stack *stack);
 double	compute_disorder(t_stack *stack);
 int		is_sorted(t_stack *stack);
-void	sort_small(t_data *data);
+void	sort_simple(t_data *data);
+void	sort_medium(t_data *data);
+int		parse_args(char *arg, t_data *data);
+void	free_all(t_stack *a, char **parts);
+void	print_bench(t_data *data);
+
 #endif

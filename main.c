@@ -6,17 +6,11 @@
 /*   By: labusheh <labusheh@student.42amman.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/27 06:11:22 by labusheh         #+#    #+#              */
-/*   Updated: 2026/12/26 05:40:26 by labusheh        ###   ########.fr        */
+/*   Updated: 2026/12/26 08:16:52 by labusheh        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static void	free_all(t_stack *a, char **parts)
-{
-	free_parts(parts);
-	free_stack(a);
-}
 
 static void	cleanup_and_exit(t_stack *stack, char **parts)
 {
@@ -64,6 +58,22 @@ static void	handle(t_data *data, char *argv)
 	free_parts(parts);
 }
 
+static void	run_algorithm(t_data *data)
+{
+	if (is_sorted(&data->a))
+		return ;
+	if (data->algo == ALGO_SIMPLE)
+		sort_simple(data);
+	else if (data->algo == ALGO_MEDIUM)
+		sort_medium(data);
+	else if (data->algo == ALGO_COMPLEX)
+		sort_medium(data);
+	else if (data->a.size <= 5)
+		sort_simple(data);
+	else
+		sort_medium(data);
+}
+
 int	main(int argc, char **argv)
 {
 	t_data	data;
@@ -74,10 +84,14 @@ int	main(int argc, char **argv)
 	init_data(&data);
 	i = 1;
 	while (i < argc)
-		handle(&data, argv[i++]);
+	{
+		if (!parse_args(argv[i], &data))
+			handle(&data, argv[i]);
+		i++;
+	}
 	data.disorder = compute_disorder(&data.a);
-	if (!is_sorted(&data.a))
-		sort_small(&data);
+	run_algorithm(&data);
+	print_bench(&data);
 	free_stack(&data.a);
 	free_stack(&data.b);
 	return (0);
